@@ -83,3 +83,9 @@ dotnet test --project tests/ApiTest/ApiTest.csproj --treenode-filter '/*/*/*/*[C
 发布和容器健康检查请参考[生产运维 Runbook](../教程/生产运维Runbook.md)。
 
 关于层次边界、源生成 AOT 流程和 Perigon CLI 命令，请参阅[MiniApi 架构与工具](./MiniApi架构与工具.md)。
+
+### 带注释的枚举 schema
+
+MiniApi 使用 OpenAPI 3.1 annotated enumerations 描述非 Flags 整数枚举：每个成员包含数字 `const`、`title` 和来自 `DescriptionAttribute` 的描述（缺省时使用成员名）。共享源生成器只在使用 `Microsoft.NET.Sdk.Web` 的项目中启用，在构建时收集 Web 项目及其项目引用中的枚举，因此新增枚举不需要再向 transformer 添加注册项。
+
+新版生成器包会在构建时生成 `enum-meta.generated.xml`。该构建产物记录枚举类型、成员名、数值和描述，供其他工具使用。Web 项目会将元数据嵌入程序集供运行时 OpenAPI transformer 使用，同时将 XML 复制到构建及发布输出目录根部供外部工具使用。同一次 Web 编译中由其他源生成器产生的枚举不在扫描范围内。transformer 使用编译期生成的类型元数据，不在运行时通过反射发现枚举成员，因此 Native AOT 路径保持静态。当前模板源码使用 `Perigon.AspNetCore.SourceGeneration` 1.1.3 自动生成元数据。Flags 和字符串枚举保留框架默认 schema。带注释的 schema 将值限制为声明的成员；各文档工具和客户端生成器对此格式的支持程度不同。旧的 `x-enumData` 扩展不再输出。

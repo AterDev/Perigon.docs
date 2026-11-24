@@ -7,6 +7,8 @@ Microsoft’s `OpenApi` implementation is still evolving. If you choose to use i
 
 ## Enum Handling
 
+> The reflection-based `x-enumData` example below is a legacy customization and is not a Native AOT-safe discovery mechanism. MiniApi uses OpenAPI 3.1 annotated enumerations and its build-integrated `enum-meta.generated.xml`; see the MiniApi quick start for the current behavior.
+
 By default, enums are emitted as integers and their names/descriptions are lost. Add a custom extension with the enum metadata so clients can render useful labels.
 
 ```csharp

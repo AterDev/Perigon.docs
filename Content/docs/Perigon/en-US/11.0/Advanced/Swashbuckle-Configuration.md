@@ -1,5 +1,7 @@
 # Swashbuckle.AspNetCore Configuration
 
+The enum extension examples in this page describe a legacy Swashbuckle contract. MiniApi uses the Microsoft OpenAPI stack with OpenAPI 3.1 annotated enumerations and its build-generated `enum-meta.generated.xml`; do not use these `x-enumData` examples as the MiniApi contract.
+
 This guide shows how to configure `Swashbuckle.AspNetCore` to generate OpenAPI that better fits your needs.
 
 Applies to version `10.0+`. Since `10.0` adopts `Microsoft.OpenApi 2.0`, some configuration differs from prior releases.

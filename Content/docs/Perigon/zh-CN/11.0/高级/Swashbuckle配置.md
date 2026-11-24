@@ -1,5 +1,7 @@
 # Swashbuckle.AspNetCore配置
 
+本页的枚举扩展示例描述的是旧版 Swashbuckle 契约。MiniApi 使用微软 OpenAPI 栈和 OpenAPI 3.1 annotated enumerations，并在构建时生成 `enum-meta.generated.xml`；不要将这里的 `x-enumData` 示例当作 MiniApi 契约。
+
 本文将介绍如何在项目中配置`Swashbuckle.AspNetCore`，以生成符合需求的`OpenApi`文档。
 
 这里介绍的是`11.0`及之后的版本，由于`11.0`使用了`Microsoft.OpenApi2.0`，部分配置与旧版有所不同。

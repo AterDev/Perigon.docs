@@ -7,6 +7,8 @@
 
 ## 枚举类型处理
 
+> 下方通过反射生成 `x-enumData` 的示例是旧式自定义方案，不能作为 Native AOT 安全的自动发现机制。MiniApi 使用 OpenAPI 3.1 annotated enumerations，并在构建时生成 `enum-meta.generated.xml`；当前行为见 MiniApi 快速入门。
+
 默认情况下，`OpenApi`会将枚举类型转换为整型，其字段和描述信息会丢失，我们将使用Extension来添加这些信息。
 
 ```csharp
