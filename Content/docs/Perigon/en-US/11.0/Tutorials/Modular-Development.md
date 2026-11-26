@@ -85,6 +85,7 @@ metadata.json
 Modules/<ModuleName>/...
 Entity/<ModuleName>/...
 Controllers/<ModuleName>/...        # optional
+ModuleDemand/<ModuleName>/...       # optional
 Frontend/<frontend-module-name>/...  # when --front-path is specified
 Frontend/share/...                  # when the sibling share directory exists
 ```
@@ -105,4 +106,12 @@ In the install command, `<ServiceName>` is the **target service**. The CLI copie
 
 After copying files, the CLI adds the module to the solution, adds a project reference from the target service to the module, and updates the service's `GlobalUsings.cs`. If it finds `DefaultDbContext.cs`, it also adds `DbSet` properties for module entities and the related Entity Framework global using. Make sure the target service directory exists.
 
+The installer restores `ModuleDemand/<ModuleName>` under the target service. It keeps existing files and adds missing files.
+
 If the package contains frontend files, pass `--front-path` with the frontend project root to restore them under `src/app/modules`. Existing files in the module directory are overwritten. Existing same-name files in `share` are kept, and only missing files are added. Reload the solution after installation and check that the module builds. See the [command-line documentation](../Code-Generation/Command-Line.md) for frontend details.
+
+### Providing module dependencies from the host
+
+A module can declare its interfaces and DTOs in its own assembly. For example, `NotificationMod` can declare `INotificationDemand` for host-provided user information and ship a compilable stub in `src/Services/ApiService/ModuleDemand/NotificationMod/NotificationDemand.cs`. A class can implement several interfaces from the same module. Mark methods that require customization with a TODO comment. Packaging checks the stub for references to other business modules.
+
+Packing and installing Demand files requires Perigon CLI 11.0.0-beta1 or later. With SourceGeneration 1.1.5 or later, `builder.AddModules()` registers only matching Demand types. For `NotificationMod`, the implementation must be named `NotificationDemand`. It must implement interfaces in the `NotificationMod` assembly whose names start with `INotification` and end with `Demand`. The generator skips registration when no pair matches. Installers can inject their own database access service or cache into the implementation.
